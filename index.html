@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador AP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="brand">
+        <h1>ANALIZADOR SINTÁCTICO AP</h1>
+    </div>
+    <div class="header-controls">
+        <button class="btn-ghost" onclick="abrirModal()">Ver Definición Formal</button>
+    </div>
+</header>
+
+<div class="main-container">
+
+    <aside class="left-panel">
+        <div class="card">
+            <div class="card-header">
+                <h3>1. Código Fuente</h3>
+            </div>
+            <div class="card-body">
+                <textarea id="codeInput" placeholder="Escribe tu código aquí...&#10;si&#10;  mientras&#10;  finmientras&#10;finsi" spellcheck="false"></textarea>
+
+                <div class="actions">
+                    <button id="btnAnalyze" onclick="analizar()">EJECUTAR ANÁLISIS</button>
+                    <button id="btnClear" class="btn-secondary" onclick="limpiar()">LIMPIAR</button>
+                </div>
+
+                <div id="finalResult" class="result-box"></div>
+            </div>
+        </div>
+
+        <div class="card logic-card">
+            <div class="card-header">
+                <h3>2. Lógica del Autómata</h3>
+            </div>
+            <div class="card-body">
+                <ul class="legend-grid">
+                    <li><span class="tag tag-blue">q0</span> Estado Proceso</li>
+                    <li><span class="tag tag-green">I</span> Pila: Bloque SI</li>
+                    <li><span class="tag tag-purple">M</span> Pila: Bloque MIENTRAS</li>
+                    <li><span class="tag tag-gray">F</span> Aceptación</li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <main class="right-panel">
+        <div class="card table-card">
+            <div class="card-header">
+                <h3>3. Traza de Ejecución (Pila)</h3>
+            </div>
+            <div class="table-wrapper">
+                <table id="traceTable">
+                    <thead>
+                    <tr>
+                        <th width="50">#</th>
+                        <th width="100">Token</th>
+                        <th>Acción / Estado</th>
+                        <th>Pila</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td colspan="4" class="empty-msg">Esperando código...</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+<div id="mathModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarModal()">&times;</span>
+        <h2>Definición Formal</h2>
+        <div class="formula">M = (Q, &Sigma;, &Gamma;, &delta;, q<sub>0</sub>, Z<sub>0</sub>, F)</div>
+        <div class="math-list">
+            <p><strong>&delta; (Transiciones):</strong></p>
+            <ul>
+                <li>&delta;(q0, "si", &lambda;) &rarr; (q0, push I)</li>
+                <li>&delta;(q0, "mientras", &lambda;) &rarr; (q0, push M)</li>
+                <li>&delta;(q0, "finsi", I) &rarr; (q0, pop I)</li>
+                <li>&delta;(q0, "finmientras", M) &rarr; (q0, pop M)</li>
+                <li>&delta;(q0, "sino", I) &rarr; (q0, &lambda;)</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
